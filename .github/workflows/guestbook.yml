@@ -1,0 +1,88 @@
+name: Update Arcade Guestbook
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sign-guestbook:
+    if: contains(github.event.issue.labels.*.name, 'guestbook')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Append entry to guestbook
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 - <<'PY'
+          import datetime, os, re, pathlib
+
+          author = re.sub(r'[^a-zA-Z0-9_-]', '', os.environ.get('ISSUE_AUTHOR', 'guest'))
+          raw_body = os.environ.get('ISSUE_BODY', '') or ''
+          # Strip HTML comments and pick first non-empty line
+          cleaned = re.sub(r'<!--.*?-->', '', raw_body, flags=re.S)
+          lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
+          msg = lines[0] if lines else 'Visited the Arcade!'
+          msg = msg.replace('|', '/').replace('`', "'").replace('<', '&lt;').replace('>', '&gt;')[:100]
+          date_str = datetime.date.today().isoformat()
+          new_row = f"| **@{author}** | `{msg}` | `{date_str}` |"
+
+          def update_file(path_str: str) -> bool:
+              p = pathlib.Path(path_str)
+              if not p.exists():
+                  return False
+              text = p.read_text(encoding='utf-8')
+              start_tag = '<!-- GUESTBOOK:START -->'
+              end_tag = '<!-- GUESTBOOK:END -->'
+              if start_tag not in text or end_tag not in text:
+                  return False
+              before, rest = text.split(start_tag, 1)
+              block, after = rest.split(end_tag, 1)
+              block_lines = [l for l in block.strip().splitlines() if l.strip()]
+              # Keep header (2 lines) + latest 14 entries + new row at top
+              header = block_lines[:2]
+              entries = [new_row] + block_lines[2:15]
+              new_block = '\n' + '\n'.join(header + entries) + '\n'
+              p.write_text(before + start_tag + new_block + end_tag + after, encoding='utf-8')
+              return True
+
+          update_file('themes/C-retro-arcade/README.md')
+          # Also update root README.md if Theme C is currently active
+          root = pathlib.Path('README.md')
+          if root.exists() and '<!-- GUESTBOOK:START -->' in root.read_text(encoding='utf-8'):
+              update_file('README.md')
+          PY
+
+      - name: Commit guestbook update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add themes/C-retro-arcade/README.md README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(guestbook): sign by @${{ github.event.issue.user.login }} [skip ci]"
+            git push
+          fi
+
+      - name: Thank visitor and close issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `🕹️ Thanks @${context.issue.user.login}! Your mark has been etched onto HushBrown.99's Arcade Guestbook.`
+            });
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: 'closed'
+            });

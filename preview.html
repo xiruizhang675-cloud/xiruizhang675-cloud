@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-color-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HushBrown.99 — GitHub Profile 3-Theme Preview</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #7aa2f7;
+      --code-bg: #1f242c;
+    }
+    [data-color-mode="light"] {
+      --bg: #ffffff;
+      --surface: #f6f8fa;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #0969da;
+      --code-bg: #eff1f3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: var(--accent);
+      color: #0d1117;
+      border-color: var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 28px auto 64px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    h3 {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-top: 28px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.9em;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: var(--surface); }
+    blockquote {
+      margin: 12px 0;
+      padding: 8px 16px;
+      border-left: 4px solid var(--accent);
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 0 6px 6px 0;
+    }
+    .center { text-align: center; }
+    img { max-width: 100%; }
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="tabs">
+      <button class="active" onclick="showTab('A', this)">方案 A：赛博终端 / fastfetch</button>
+      <button onclick="showTab('B', this)">方案 B：遥感卫星 HUD 仪表盘</button>
+      <button onclick="showTab('C', this)">方案 C：8-bit 像素街机 + 访客墙</button>
+    </div>
+    <div>
+      <button onclick="toggleMode()">🌓 切换亮/暗色模式</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- THEME A -->
+    <section id="tab-A" class="panel active">
+      <div class="center">
+        <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=22&duration=2800&pause=900&color=7DCFFF&center=true&vCenter=true&width=760&lines=%3E+.%2Fboot_profile.sh+--user+HushBrown.99;%3E+Remote+Sensing+Undergraduate+%40+NJTECH;%3E+Crafting+Zero-Bloat+Tools+%26+Native+Drivers;%3E+Rust+%C2%B7+TypeScript+%C2%B7+Python+%C2%B7+Raw+HID+%C2%B7+DXGI" alt="Typing SVG" />
+      </div>
+      <div class="center" style="margin: 14px 0;">
+        <img id="neofetch-img" src="./assets/terminal-neofetch-dark.svg" alt="Fastfetch Card" width="100%" />
+      </div>
+      <div class="center">
+        <img src="https://img.shields.io/badge/MAJOR-REMOTE%20SENSING-bb9af7?style=for-the-badge&logo=nasa&logoColor=white" />
+        <img src="https://img.shields.io/badge/PHILOSOPHY-ZERO%20BLOAT-9ece6a?style=for-the-badge&logo=rust&logoColor=white" />
+      </div>
+      <h3><code>&gt; ls -la ~/engineered-solutions/</code></h3>
+      <blockquote>本科主修 <strong>遥感科学与技术（南京工业大学）</strong>，业余专注于打造 <strong>轻量化创新工具</strong>，以及为第三方硬件与软件提供 <strong>更原生、更优雅的替代方案</strong>。</blockquote>
+      <table>
+        <thead><tr><th>Module</th><th>Stack</th><th>Mission &amp; Engineering Highlight</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/xiruizhang675-cloud/PCLR"><code>PCLR</code></a></td><td><code>Rust</code> <code>Slint</code></td><td>纯 Rust + Slint Material Design 3 打造的高性能 Minecraft 启动器 —— 极致轻量、零 C 盘污染、100% 兼容 PCL2</td></tr>
+          <tr><td><a href="https://github.com/xiruizhang675-cloud/liquid-glass-widget"><code>liquid-glass-widget</code></a></td><td><code>Rust</code> <code>DXGI</code> <code>D3D11</code></td><td>Windows 液态玻璃模块化桌面组件宿主 —— 基于 DirectComposition 零拷贝折射渲染与 SMTC 音乐联动</td></tr>
+          <tr><td><a href="https://github.com/xiruizhang675-cloud/iqunix-mg65-studio"><code>iqunix-mg65-studio</code></a></td><td><code>TypeScript</code> <code>VIA HID</code></td><td><strong>Magi Studio</strong> —— 面向 IQUNIX Magi/MG 系列键盘的本地原生桌面驱动与改键工具（VIA v11 Raw HID）</td></tr>
+          <tr><td><a href="https://github.com/xiruizhang675-cloud/kiseki-terminal-macos"><code>kiseki-terminal-macos</code></a></td><td><code>Shell</code> <code>macOS</code></td><td>专为 macOS 定制的高颜值终端增强方案与环境配置工具</td></tr>
+          <tr><td><a href="https://github.com/xiruizhang675-cloud/ScriptFactory"><code>ScriptFactory</code></a></td><td><code>Python</code></td><td>面向日常研发与工作流提效的模块化自动化脚本工坊</td></tr>
+        </tbody>
+      </table>
+      <h3><code>&gt; cat ~/.toolchain</code></h3>
+      <div class="center">
+        <img src="https://skillicons.dev/icons?i=rust,ts,py,bash,git,linux,apple,windows,vscode,githubactions&theme=dark" alt="Tech Stack" />
+      </div>
+      <h3><code>&gt; gh stats --format=tokyo-night</code></h3>
+      <div class="center">
+        <img height="175" src="https://github-readme-stats.vercel.app/api?username=xiruizhang675-cloud&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=7aa2f7&icon_color=bb9af7&text_color=c0caf5" />
+        <img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xiruizhang675-cloud&layout=compact&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=7aa2f7&text_color=c0caf5" />
+      </div>
+      <p class="center note">🐍 推送到 GitHub 并运行一次 Snake Action 后，底部将自动展示暗/亮双主题贡献贪吃蛇动画。</p>
+    </section>
+
+    <!-- THEME B -->
+    <section id="tab-B" class="panel">
+      <div class="center">
+        <img src="./assets/hud-telemetry-banner.svg" alt="HUD Banner" width="100%" />
+      </div>
+      <div class="center" style="margin-top: 10px;">
+        <img src="https://img.shields.io/badge/CALLSIGN-HushBrown.99-00f5d4?style=flat-square&logo=github&logoColor=070b14&labelColor=0f172a" />
+        <img src="https://img.shields.io/badge/ORBIT-NJTECH%20%C2%B7%20REMOTE%20SENSING-38bdf8?style=flat-square&labelColor=0f172a" />
+        <img src="https://img.shields.io/badge/FOCUS-NATIVE%20TOOLS%20%26%20DRIVERS-a855f7?style=flat-square&labelColor=0f172a" />
+      </div>
+      <h3>🛰️ Mission Control · Active Engineering Payloads</h3>
+      <table>
+        <tr>
+          <td width="50%" valign="top">
+            <strong>⚡ <a href="https://github.com/xiruizhang675-cloud/PCLR">PCLR</a></strong> <code>Rust · Slint · MD3</code><br/>
+            Pure Rust + Slint Material Design 3 Minecraft Launcher. Ultra-low footprint, zero C-drive pollution, 100% PCL2 compatible.
+          </td>
+          <td width="50%" valign="top">
+            <strong>🪟 <a href="https://github.com/xiruizhang675-cloud/liquid-glass-widget">liquid-glass-widget</a></strong> <code>Rust · DXGI · D3D11</code><br/>
+            Windows Liquid Glass modular desktop widget host featuring DirectComposition zero-copy refraction rendering &amp; SMTC music player.
+          </td>
+        </tr>
+        <tr>
+          <td width="50%" valign="top">
+            <strong>⌨️ <a href="https://github.com/xiruizhang675-cloud/iqunix-mg65-studio">iqunix-mg65-studio</a></strong> <code>TypeScript · VIA HID</code><br/>
+            <strong>Magi Studio</strong> — Native cross-platform desktop driver &amp; configurator for IQUNIX Magi/MG keyboards via VIA v11 Raw HID.
+          </td>
+          <td width="50%" valign="top">
+            <strong>🐚 <a href="https://github.com/xiruizhang675-cloud/kiseki-terminal-macos">kiseki-terminal-macos</a> &amp; <a href="https://github.com/xiruizhang675-cloud/ScriptFactory">ScriptFactory</a></strong><br/>
+            Curated macOS terminal experience (<code>Shell</code>) + modular automation &amp; developer productivity scripts (<code>Python</code>).
+          </td>
+        </tr>
+      </table>
+      <h3>📊 Live Telemetry · GitHub Metrics Dashboard</h3>
+      <div class="center">
+        <img height="170" src="https://github-readme-stats.vercel.app/api?username=xiruizhang675-cloud&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0b1220&title_color=00f5d4&icon_color=38bdf8&text_color=cbd5e1" />
+        <img height="170" src="https://streak-stats.demolab.com?user=xiruizhang675-cloud&theme=tokyonight&hide_border=true&background=0b1220&ring=00f5d4&fire=a855f7&currStreakLabel=38bdf8&sideLabels=cbd5e1" />
+      </div>
+      <div class="center" style="margin-top: 12px;">
+        <img src="https://github-readme-activity-graph.vercel.app/graph?username=xiruizhang675-cloud&bg_color=0b1220&color=38bdf8&line=00f5d4&point=a855f7&area=true&hide_border=true&custom_title=Orbital%20Contribution%20Telemetry" width="96%" />
+      </div>
+    </section>
+
+    <!-- THEME C -->
+    <section id="tab-C" class="panel">
+      <div class="center">
+        <img src="./assets/arcade-hero.svg" alt="Retro Arcade Hero" width="100%" />
+      </div>
+      <div class="center" style="margin-top: 10px;">
+        <img src="https://img.shields.io/badge/GUILD-NJTECH%20REMOTE%20SENSING-00f0ff?style=for-the-badge&labelColor=120924" />
+        <img src="https://img.shields.io/badge/CLASS-HARDWARE%20%26%20SW%20SMITH-39ff14?style=for-the-badge&labelColor=120924" />
+      </div>
+      <h3>🕹️ QUEST LOG · Featured Builds</h3>
+      <pre>╔════════════════════════════════════════════════════════════════════════════╗
+║  [QUEST 01] PCLR                     │ Rust + Slint MD3 Minecraft Launcher ║
+║  [QUEST 02] liquid-glass-widget      │ DXGI/D3D11 Zero-Copy Desktop Host   ║
+║  [QUEST 03] iqunix-mg65-studio       │ Native IQUNIX Keyboard HID Driver   ║
+║  [QUEST 04] kiseki-terminal-macos    │ Styled macOS Terminal Experience    ║
+║  [QUEST 05] ScriptFactory            │ Python Workflow Automation Arsenal  ║
+╚════════════════════════════════════════════════════════════════════════════╝</pre>
+      <h3>👾 INTERACTIVE TERMINAL GUESTBOOK（互动访客签到墙）</h3>
+      <blockquote>访客点击下方按钮提交 Issue，GitHub Actions 会自动把他们的 ID 和留言刻录到你的主页签到墙上！</blockquote>
+      <div class="center" style="margin: 12px 0;">
+        <img src="https://img.shields.io/badge/%F0%9F%95%B9%EF%B8%8F%20SIGN%20GUESTBOOK-CLICK%20TO%20LEAVE%20A%20MARK-ff2a85?style=for-the-badge&labelColor=1f103d" />
+      </div>
+      <table>
+        <thead><tr><th>Player</th><th>Message</th><th>Timestamp</th></tr></thead>
+        <tbody>
+          <tr><td><strong>@xiruizhang675-cloud</strong></td><td><code>INIT_WORLD: Welcome to HushBrown.99's Arcade! Drop a message anytime.</code></td><td><code>2026-12-27</code></td></tr>
+        </tbody>
+      </table>
+      <div class="center">
+        <img height="165" src="https://github-readme-stats.vercel.app/api?username=xiruizhang675-cloud&show_icons=true&theme=synthwave&hide_border=true&bg_color=120924&title_color=00f0ff&icon_color=ff2a85&text_color=f8fafc" />
+        <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=xiruizhang675-cloud&layout=compact&theme=synthwave&hide_border=true&bg_color=120924&title_color=00f0ff&text_color=f8fafc" />
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function toggleMode() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-color-mode') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-color-mode', next);
+      const nf = document.getElementById('neofetch-img');
+      if (nf) nf.src = next === 'dark' ? './assets/terminal-neofetch-dark.svg' : './assets/terminal-neofetch-light.svg';
+    }
+  </script>
+</body>
+</html>
